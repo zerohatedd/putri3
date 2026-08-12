@@ -1,0 +1,7 @@
+import { siteConfig } from '@/site.config';
+import { formatRupiah } from './format';
+type Paket = { trip: string; tanggal: string; peserta: string; nama: string; noHp: string; catatan?: string };
+type Custom = { destinasi: string; tanggal: string; peserta: string; budget: number; nama: string; noHp: string; catatan?: string };
+export function generatePaketWaMessage(data: Paket) { return `Halo *Admin ${siteConfig.name}*, saya ingin melakukan reservasi.\n\n*DETAIL RESERVASI*\n━━━━━━━━━━━━━━━━\n📍 *Paket:* ${data.trip}\n📅 *Tanggal Keberangkatan:* ${data.tanggal}\n👥 *Jumlah Peserta:* ${data.peserta} orang\n\n*DATA PEMESAN*\n━━━━━━━━━━━━━━━━\n👤 *Nama:* ${data.nama}\n📱 *No. WhatsApp:* ${data.noHp}\n📝 *Catatan:* ${data.catatan?.trim() || '-'}\n\nMohon informasi ketersediaan dan langkah pembayaran. Terima kasih.`; }
+export function generateCustomWaMessage(data: Custom) { return `Halo *Admin ${siteConfig.name}*, saya ingin mengajukan Custom Trip.\n\n*DETAIL PERJALANAN*\n━━━━━━━━━━━━━━━━\n📍 *Destinasi:* ${data.destinasi}\n📅 *Tanggal Keberangkatan:* ${data.tanggal}\n👥 *Jumlah Peserta:* ${data.peserta} orang\n💳 *Estimasi Budget:* ${formatRupiah(data.budget)}\n\n*DATA PEMESAN*\n━━━━━━━━━━━━━━━━\n👤 *Nama:* ${data.nama}\n📱 *No. WhatsApp:* ${data.noHp}\n📝 *Catatan:* ${data.catatan?.trim() || '-'}\n\nMohon rekomendasi itinerary dan penawaran terbaiknya. Terima kasih.`; }
+export function whatsappUrl(message: string, whatsapp = siteConfig.whatsapp) { return `https://wa.me/${whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`; }

@@ -1,0 +1,1 @@
+import { Skeleton } from '@/components/ui/Skeleton'; export default function Loading(){return <div className="container-page section"><Skeleton className="h-8 w-32"/><Skeleton className="mt-5 h-12 max-w-md"/><div className="mt-10 grid gap-6 md:grid-cols-3">{[1,2,3].map(x=><Skeleton key={x} className="h-80"/>)}</div></div>}

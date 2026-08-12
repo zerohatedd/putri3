@@ -1,0 +1,1 @@
+export type Trip = { id: string; nama: string; slug: string; deskripsi: string; itinerary: string[]; harga: number; kategori: 'paket' | 'custom'; fasilitas: string[]; foto_url: string[]; is_promo?: boolean; promo_label?: string | null; created_at?: string };

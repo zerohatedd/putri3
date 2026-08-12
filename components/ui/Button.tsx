@@ -1,0 +1,4 @@
+import Link from 'next/link'; import { type ButtonHTMLAttributes, type ReactNode } from 'react';
+const style = 'inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-extrabold shadow-lg shadow-terracotta/15 transition duration-300 hover:-translate-y-1 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60';
+export function Button({children,className='',...props}: ButtonHTMLAttributes<HTMLButtonElement>) { return <button className={`${style} bg-terracotta text-white hover:bg-terracotta/90 ${className}`} {...props}>{children}</button>; }
+export function ButtonLink({href,children,className=''}:{href:string;children:ReactNode;className?:string}) { return <Link href={href} className={`${style} bg-terracotta text-white hover:bg-terracotta/90 ${className}`}>{children}</Link>; }

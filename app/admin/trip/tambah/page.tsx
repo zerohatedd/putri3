@@ -1,0 +1,1 @@
+import { TripForm } from '@/components/admin/TripForm'; export default function Tambah(){return <section className="container-page section"><h1 className="text-3xl font-extrabold">Tambah Trip Baru</h1><p className="mt-2 text-sm text-ink/60">Slug URL dibuat otomatis berdasarkan nama trip.</p><div className="mt-6 max-w-2xl"><TripForm/></div></section>}

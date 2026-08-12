@@ -1,0 +1,5 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base { html { scroll-behavior:smooth; } body { @apply bg-sand text-ink antialiased; } h1,h2,h3 { @apply tracking-tight; } ::selection { @apply bg-sun text-ink; } }
+@layer components { .container-page { @apply mx-auto max-w-7xl px-5 sm:px-8; } .section { @apply py-16 sm:py-24; } .eyebrow { @apply inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.18em] text-terracotta; } .eyebrow::before { content:''; @apply h-px w-8 bg-terracotta; } .input { @apply w-full rounded-xl border border-teal/15 bg-white px-4 py-3 text-sm outline-none transition focus:border-teal focus:ring-4 focus:ring-sky; } .card { @apply overflow-hidden rounded-2xl bg-white shadow-soft transition duration-300; } .card:hover { @apply -translate-y-1 shadow-float; } .dot-grid { background-image: radial-gradient(rgba(35,31,32,.11) 1px,transparent 1px); background-size: 16px 16px; } }
